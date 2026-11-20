@@ -1,0 +1,21 @@
+# Local development database. Start with: docker compose up -d
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: smartpantry-db
+    environment:
+      POSTGRES_DB: smartpantry
+      POSTGRES_USER: smartpantry
+      POSTGRES_PASSWORD: smartpantry
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartpantry-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartpantry -d smartpantry"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  smartpantry-db:
